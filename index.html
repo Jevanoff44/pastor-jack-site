@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pastor Jack · NYC wedding officiant</title>
+<meta name="claude:search" content="A clean, modern website for a New York City wedding officiant. Off-white pages, one grotesk typeface with a soft serif accent, thin rules and large photos from real weddings. Visitors read services and pricing, the planning timeline, an about page, a photo gallery, a marriage license guide and FAQ, and book a free 15 minute consultation.">
+<meta name="description" content="Non-religious wedding ceremonies in New York City that center the couple and their love story. LGBTQ+ friendly. Weddings, elopements and vow renewals. Book a free 15 minute consultation.">
+<meta property="og:title" content="Pastor Jack · NYC wedding officiant">
+<meta property="og:description" content="Non-religious ceremonies that center the couple and their love story.">
+<meta property="og:image" content="img/p11.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500&family=Newsreader:ital,opsz,wght@1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain, warm, Jack's own words. Short.
+   IDEA: a quiet gallery. The photos do the talking, the type stays out of the way.
+   COLOUR and TYPE: warm off-white, near-black ink, no accent colour. Host Grotesk for everything, Newsreader italic for a few soft words.
+   LAYOUT: tabbed pages, 12-column grid, tiny uppercase labels, hairline rules, square corners, big photos. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f3ef,#111110);--ink:light-dark(#151514,#ecebe6);--mute:light-dark(#7a776f,#8f8c85);
+ --line:light-dark(#1515141f,#ecebe61f);--soft:light-dark(#ebe9e3,#1a1a18);
+ --sans:"Host Grotesk",system-ui,sans-serif;--serif:"Newsreader",Georgia,serif;
+ --pad:clamp(18px,3.2vw,48px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;width:100%;height:100%;object-fit:cover}
+[hidden]{display:none!important}
+a{color:inherit;text-decoration:none}
+p{margin:0 0 1em}
+h1,h2,h3{font-weight:400;margin:0;line-height:1;letter-spacing:-.035em;text-wrap:balance}
+em{font:italic 300 1.04em var(--serif);letter-spacing:-.01em}
+.lbl{font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.mute{color:var(--mute)}
+.wrap{padding-left:var(--pad);padding-right:var(--pad)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,1.6vw,24px)}
+.rule{border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:48px;padding:0 20px;font:500 14px var(--sans);border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;border-radius:0;transition:opacity .2s}
+.btn:hover{opacity:.82}
+.btn.ghost{background:none;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg);opacity:1}
+.arrow::after{content:"\2192";font-weight:300}
+.link{border-bottom:1px solid currentColor;padding-bottom:2px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav{display:flex;align-items:center;gap:24px;min-height:60px}
+.logo{font-size:15px;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.logo span{color:var(--mute);font-weight:400;margin-left:8px}
+.tabs{display:flex;gap:26px;margin-left:auto;align-items:center}
+.tabs a{font-size:14px;color:var(--mute);transition:color .2s}
+.tabs a:hover,.tabs a[aria-current=page]{color:var(--ink)}
+.tabs a.cta{color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px}
+.menu{display:none;margin-left:auto;background:none;border:0;color:var(--ink);font:500 14px var(--sans);min-height:44px;padding:0 0 0 12px;cursor:pointer}
+@media(max-width:900px){.logo span{display:none}.menu{display:inline-flex;align-items:center}.tabs{display:none;position:fixed;inset:60px 0 0 0;background:var(--bg);flex-direction:column;align-items:stretch;gap:0;padding:12px var(--pad) 32px}.tabs.open{display:flex}.tabs a{font-size:34px;letter-spacing:-.03em;color:var(--ink);padding:10px 0;border-bottom:1px solid var(--line)}.tabs a.cta{border-bottom:1px solid var(--line);margin-top:0;padding-bottom:10px}}
+
+/* views */
+.view{display:none}.view.on{display:block;animation:in .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}}
+
+/* home */
+.hero{padding-top:clamp(28px,5vw,72px)}
+.hero h1{font-size:clamp(64px,13.4vw,212px);font-weight:400;letter-spacing:-.055em;line-height:.86;margin-left:-.04em}
+.meta{margin-top:clamp(28px,4vw,56px);padding-top:14px;padding-bottom:14px}
+.meta div{grid-column:span 3;display:grid;gap:4px;font-size:14px}
+@media(max-width:700px){.meta div{grid-column:span 6;margin-bottom:14px}}
+.heroimg{aspect-ratio:16/8;overflow:hidden;background:var(--soft)}
+.heroimg img{object-position:50% 60%}
+@media(max-width:700px){.heroimg{aspect-ratio:4/5}.heroimg img{object-position:62% 50%}}
+.statement{padding-top:clamp(64px,10vw,150px);padding-bottom:clamp(64px,10vw,150px)}
+.statement .lbl{grid-column:1/4;padding-top:10px}
+.statement p{grid-column:4/12;font-size:clamp(28px,3.6vw,54px);line-height:1.06;letter-spacing:-.035em;margin:0}
+.statement .acts{grid-column:4/12;margin-top:40px;display:flex;gap:12px;flex-wrap:wrap}
+@media(max-width:800px){.statement .lbl,.statement p,.statement .acts{grid-column:1/-1}.statement .lbl{margin-bottom:18px}}
+
+.index{padding-bottom:clamp(64px,10vw,140px)}
+.index-h{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0}
+.row{display:grid;grid-template-columns:60px minmax(0,1fr) minmax(0,1fr) 140px;gap:20px;align-items:center;padding:26px 0;border-top:1px solid var(--line);position:relative}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .n{font-size:13px;color:var(--mute)}
+.row h3{font-size:clamp(26px,3vw,44px)}
+.row .d{color:var(--mute);font-size:15px}
+.row .p{text-align:right;font-size:15px}
+.row .thumb{position:absolute;right:170px;top:50%;width:180px;aspect-ratio:4/5;transform:translateY(-50%) scale(.96);opacity:0;pointer-events:none;transition:opacity .3s,transform .4s;z-index:2}
+.row:hover .thumb{opacity:1;transform:translateY(-50%) scale(1)}
+@media(max-width:800px){.row{grid-template-columns:36px minmax(0,1fr) auto}.row .d{grid-column:2/3;grid-row:2}.row .thumb{display:none}}
+
+.pair{padding-bottom:clamp(64px,10vw,140px);row-gap:14px}
+.pair figure{margin:0}
+.pair .a{grid-column:1/8}.pair .b{grid-column:9/13;align-self:end}
+.pair .a .ph{aspect-ratio:4/5}.pair .b .ph{aspect-ratio:3/4}
+.pair figcaption{margin-top:10px}
+@media(max-width:700px){.pair .a,.pair .b{grid-column:1/-1}}
+
+.steps{padding-bottom:clamp(64px,10vw,140px)}
+.steps .head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 30px}
+.step{grid-column:span 3;border-top:1px solid var(--ink);padding-top:16px}
+.step b{display:block;font-weight:400;font-size:clamp(26px,2.4vw,36px);letter-spacing:-.03em;margin:22px 0 10px}
+.step p{color:var(--mute);font-size:15px;max-width:28ch}
+@media(max-width:900px){.step{grid-column:span 6;margin-bottom:28px}}
+@media(max-width:520px){.step{grid-column:1/-1}}
+
+.closer{background:var(--ink);color:var(--bg);padding-top:clamp(72px,10vw,150px);padding-bottom:clamp(40px,5vw,64px)}
+.closer h2{font-size:clamp(48px,9vw,140px);letter-spacing:-.05em;line-height:.9}
+.closer .lbl{color:color-mix(in srgb,var(--bg) 55%,transparent)}
+.closer .btn{background:var(--bg);color:var(--ink);border-color:var(--bg);margin-top:40px}
+.closer .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:clamp(64px,8vw,120px);padding-top:16px;border-top:1px solid color-mix(in srgb,var(--bg) 18%,transparent);font-size:13px;color:color-mix(in srgb,var(--bg) 60%,transparent)}
+.closer .foot a{margin-left:20px}
+
+/* inner pages */
+.pagehead{padding-top:clamp(40px,7vw,110px);padding-bottom:clamp(36px,5vw,72px)}
+.pagehead .lbl{grid-column:1/-1;margin-bottom:22px}
+.pagehead h1{grid-column:1/10;font-size:clamp(52px,8.6vw,136px);letter-spacing:-.05em;line-height:.9}
+.pagehead p{grid-column:1/7;font-size:18px;color:var(--mute);margin-top:28px}
+@media(max-width:800px){.pagehead h1,.pagehead p{grid-column:1/-1}}
+.section{padding-bottom:clamp(64px,9vw,130px)}
+
+/* services */
+.subtabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:clamp(36px,5vw,64px);overflow-x:auto}
+.subtabs button{background:none;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;padding:14px 0;color:var(--mute);font:400 15px var(--sans);cursor:pointer;white-space:nowrap}
+.subtabs button[aria-selected=true]{color:var(--ink);border-color:var(--ink)}
+.panel{display:none}.panel.on{display:grid}
+.svc-main{grid-column:1/8}
+.svc-side{grid-column:9/13}
+.svc-side .ph{aspect-ratio:3/4;position:sticky;top:84px}
+@media(max-width:900px){.svc-main,.svc-side{grid-column:1/-1}.svc-side{margin-top:40px}.svc-side .ph{position:static}}
+.price{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;padding-bottom:22px;border-bottom:1px solid var(--ink);margin-bottom:8px}
+.price h2{font-size:clamp(34px,3.8vw,56px)}
+.price .amt{font-size:clamp(34px,3.8vw,56px);letter-spacing:-.04em;line-height:1}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:18px 0;border-bottom:1px solid var(--line)}
+.list li .n{font-size:12px;color:var(--mute);padding-top:4px}
+.list li small{display:block;color:var(--mute);font-size:14px;margin-top:4px;line-height:1.5}
+.sub{margin-top:clamp(40px,5vw,64px)}
+.sub .lbl{display:block;margin-bottom:6px}
+.line{display:flex;justify-content:space-between;align-items:baseline;gap:24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.line span:last-child{white-space:nowrap}
+.line span:only-child{white-space:normal}
+.note{font-size:15px;color:var(--mute);border:1px dashed var(--line);padding:18px 20px;margin:26px 0}
+
+/* process */
+.tl{grid-column:1/-1}
+.tl .item{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,1.6vw,24px);padding:30px 0;border-top:1px solid var(--line)}
+.tl .item:last-child{border-bottom:1px solid var(--line)}
+.tl .when{grid-column:1/4;font-size:14px}
+.tl h3{grid-column:4/8;font-size:clamp(26px,2.6vw,38px)}
+.tl p{grid-column:8/13;color:var(--mute);margin:6px 0 0}
+@media(max-width:800px){.tl .when{grid-column:1/-1;margin-bottom:10px}.tl h3,.tl p{grid-column:1/-1}.tl p{margin-top:10px}}
+.figs{margin-top:clamp(40px,6vw,80px)}
+.figs div{grid-column:span 4;border-top:1px solid var(--ink);padding-top:14px}
+.figs b{display:block;font-weight:400;font-size:clamp(44px,5vw,76px);letter-spacing:-.05em;line-height:1;margin:18px 0 6px}
+@media(max-width:600px){.figs div{grid-column:1/-1;margin-bottom:24px}}
+
+/* about */
+.about-ph{grid-column:1/6}
+.about-ph .ph{aspect-ratio:4/5}
+.about-txt{grid-column:7/13}
+@media(max-width:900px){.about-ph,.about-txt{grid-column:1/-1}.about-txt{margin-top:36px}}
+.suits{margin-top:clamp(64px,9vw,130px)}
+.suits .head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 26px;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line)}
+.suits figure{grid-column:span 4;margin:0}
+.suits .ph{aspect-ratio:3/4}
+.suits figcaption{display:flex;justify-content:space-between;margin-top:10px;font-size:14px}
+@media(max-width:700px){.suits figure{grid-column:1/-1;margin-bottom:24px}}
+
+/* gallery */
+.roll{margin-bottom:clamp(56px,8vw,110px)}
+.roll-h{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 22px;border-top:1px solid var(--line)}
+.roll-h h2{font-size:clamp(24px,2.4vw,34px);letter-spacing:-.03em}
+.sheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1vw,14px)}
+.sheet button{all:unset;cursor:zoom-in;display:block;aspect-ratio:3/4;overflow:hidden;background:var(--soft)}
+.sheet button.wide{grid-column:span 2;aspect-ratio:auto}
+.sheet button img{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.sheet button:hover img{transform:scale(1.03)}
+.sheet button:focus-visible{outline:1.5px solid var(--ink);outline-offset:3px}
+@media(max-width:700px){.sheet{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet button.wide{aspect-ratio:3/2}}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);max-width:none;max-height:none;width:100vw;height:100dvh}
+dialog::backdrop{background:var(--bg)}
+.lb{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.lb img{width:auto;height:auto;max-width:88vw;max-height:80dvh;object-fit:contain}
+.lb button{position:absolute;background:none;border:0;color:var(--ink);font:500 14px var(--sans);cursor:pointer;min-width:48px;min-height:48px;padding:0 var(--pad)}
+.lb .x{top:6px;right:0}.lb .pv{left:0;bottom:12px}.lb .nx{right:0;bottom:12px}
+.lb .cnt{position:absolute;bottom:26px;left:0;right:0;text-align:center}
+
+/* guides, faq */
+.guide{padding-bottom:clamp(56px,8vw,110px)}
+.guide-h{grid-column:1/5}
+.guide-h h2{font-size:clamp(30px,3vw,46px);letter-spacing:-.035em;margin-top:14px}
+.guide-h p{color:var(--mute);margin-top:14px}
+.guide-b{grid-column:6/13}
+@media(max-width:900px){.guide-h,.guide-b{grid-column:1/-1}.guide-b{margin-top:28px}}
+.src{font-size:13px;color:var(--mute);margin-top:18px}
+.faq{grid-column:4/13}
+@media(max-width:900px){.faq{grid-column:1/-1}}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:24px 48px 24px 0;font-size:clamp(20px,1.9vw,26px);letter-spacing:-.02em;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";position:absolute;right:4px;top:50%;width:13px;height:13px;margin-top:-6px;background:linear-gradient(currentColor,currentColor) center/13px 1px no-repeat,linear-gradient(currentColor,currentColor) center/1px 13px no-repeat;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details .ans{padding:0 48px 26px 0;color:var(--mute);max-width:62ch}
+
+/* book */
+.book-l{grid-column:1/6}
+.book-l .ph{aspect-ratio:4/5}
+.book-r{grid-column:7/13}
+@media(max-width:900px){.book-l,.book-r{grid-column:1/-1}.book-r{margin-top:20px}.book-l .ph{display:none}}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:24px;row-gap:6px}
+form .full{grid-column:1/-1}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:block;font-size:11px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);padding-top:18px}
+input,select,textarea{display:block;width:100%;margin-top:4px;font:400 17px var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;min-height:46px;transition:border-color .2s;text-transform:none;letter-spacing:normal}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--mute) 50%) right 6px center/6px 6px no-repeat,linear-gradient(-45deg,transparent 50%,var(--mute) 50%) right 0 center/6px 6px no-repeat}
+textarea{min-height:96px;resize:vertical}
+.status{font-size:14px;padding:14px 0;border-top:1px solid var(--line);color:var(--mute)}
+footer.small{padding-top:20px;padding-bottom:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mute)}
+footer.small a{margin-left:20px}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="wrap nav">
+  <a class="logo" href="#home">Pastor Jack<span>Wedding officiant, NYC</span></a>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="tabs">Menu</button>
+  <nav class="tabs" id="tabs" aria-label="Main">
+   <a href="#services">Services</a>
+   <a href="#process">Process</a>
+   <a href="#about">About</a>
+   <a href="#gallery">Photos</a>
+   <a href="#guides">Guides</a>
+   <a href="#faq">FAQ</a>
+   <a href="#book" class="cta">Book a free call</a>
+  </nav>
+ </div>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section class="view" id="v-home">
+ <div class="wrap hero">
+  <h1>Pastor Jack</h1>
+  <div class="grid meta rule">
+   <div><span class="lbl">Role</span>Wedding officiant</div>
+   <div><span class="lbl">Based in</span>New York City</div>
+   <div><span class="lbl">Ceremonies</span>Non-religious</div>
+   <div><span class="lbl">Couples</span>LGBTQ+ friendly</div>
+  </div>
+ </div>
+ <div class="wrap"><div class="heroimg"><img src="img/p11.jpg" alt="A garden ceremony with guests seated on the lawn under palm trees"></div></div>
+
+ <div class="wrap grid statement">
+  <span class="lbl">Approach</span>
+  <p>Non-religious ceremonies that center the couple and <em>their love story.</em></p>
+  <div class="acts"><a class="btn arrow" href="#book">Book a free 15 minute call</a><a class="btn ghost arrow" href="#services">See pricing</a></div>
+ </div>
+
+ <div class="wrap index">
+  <div class="index-h"><span class="lbl">Services</span><span class="lbl">Price</span></div>
+  <a class="row" href="#services" data-svc="wedding"><span class="n">01</span><h3>Wedding ceremony</h3><span class="d">Guided process, 2 hours on the day</span><span class="p">$500</span><span class="thumb"><img src="img/p04.jpg" alt=""></span></a>
+  <a class="row" href="#services" data-svc="elopement"><span class="n">02</span><h3>Elopement ceremony</h3><span class="d">Just the two of you</span><span class="p">Ask on a call</span><span class="thumb"><img src="img/p17.jpg" alt=""></span></a>
+  <a class="row" href="#services" data-svc="renewal"><span class="n">03</span><h3>Vow renewal ceremony</h3><span class="d">For couples already married</span><span class="p">Ask on a call</span><span class="thumb"><img src="img/p25.jpg" alt=""></span></a>
+ </div>
+
+ <div class="wrap grid pair">
+  <figure class="a"><div class="ph"><img src="img/p05.jpg" alt="Jack laughing with the couple during the vows" loading="lazy"></div><figcaption class="lbl">Garden wedding</figcaption></figure>
+  <figure class="b"><div class="ph"><img src="img/p18.jpg" alt="Black and white photo of a couple holding hands with Jack" loading="lazy"></div><figcaption class="lbl">Woodland wedding</figcaption></figure>
+ </div>
+
+ <div class="wrap grid steps">
+  <div class="head"><span class="lbl">How it works</span><a class="lbl link" href="#process">Full process</a></div>
+  <div class="step"><span class="lbl">3+ months out</span><b>First meeting</b><p>We talk through your wishlist. Questionnaires go out.</p></div>
+  <div class="step"><span class="lbl">2 months out</span><b>Follow-up</b><p>Questionnaires come back, then a follow-up meeting.</p></div>
+  <div class="step"><span class="lbl">1 month out</span><b>Script draft</b><p>The draft is done. We meet for revisions.</p></div>
+  <div class="step"><span class="lbl">2 weeks out</span><b>Final revisions</b><p>Last changes, plus an optional rehearsal.</p></div>
+ </div>
+
+ <div class="closer wrap">
+  <span class="lbl">Free, 15 minutes</span>
+  <h2 style="margin-top:20px">Let's talk about <em>your day.</em></h2>
+  <a class="btn arrow" href="#book">Book a free call</a>
+  <div class="foot"><span>Pastor Jack · Wedding officiant, New York City</span><span><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#book">Book</a></span></div>
+ </div>
+</section>
+
+<!-- SERVICES -->
+<section class="view" id="v-services">
+ <div class="wrap grid pagehead"><span class="lbl">01 · Services</span><h1>Services &amp; <em>pricing</em></h1></div>
+ <div class="wrap section">
+  <div class="subtabs" role="tablist">
+   <button role="tab" data-p="wedding" aria-selected="true">Wedding</button>
+   <button role="tab" data-p="elopement" aria-selected="false">Elopement</button>
+   <button role="tab" data-p="renewal" aria-selected="false">Vow renewal</button>
+  </div>
+
+  <div class="panel grid on" id="p-wedding">
+   <div class="svc-main">
+    <div class="price"><h2>Wedding ceremony</h2><span class="amt">$500</span></div>
+    <span class="lbl" style="display:block;margin:28px 0 4px">Included</span>
+    <ul class="list">
+     <li><span class="n">01</span><span>Guided process to build your ceremony structure and components<small>4 to 5 meetings, 2 to 3 drafts and revision rounds, couple questionnaires, recommended readings and rituals</small></span></li>
+     <li><span class="n">02</span><span>Marriage license guidance</span></li>
+     <li><span class="n">03</span><span>1 hour at your rehearsal<small>Rehearsals held right before the ceremony are complimentary. Rehearsals held before the day are an added fee, available on request.</small></span></li>
+     <li><span class="n">04</span><span>2 hours on your wedding day<small>For a 15 to 30 minute ceremony</small></span></li>
+     <li><span class="n">05</span><span>Customized ceremony script<small>Yours to keep</small></span></li>
+     <li><span class="n">06</span><span>Marriage license signing and submission</span></li>
+    </ul>
+    <div class="sub">
+     <span class="lbl">Add-ons</span>
+     <div class="line"><span>Creative writing help with your vows</span><span>$150</span></div>
+     <div class="line"><span>2 rolls of film from your reception, about 50 photos, plus high-res scans</span><span>$300</span></div>
+    </div>
+    <div class="sub">
+     <span class="lbl">Not included</span>
+     <div class="line"><span>Sound: a dynamic mic or lapel mic, plus a speaker. Lapel mic recommended for indoor ceremonies only.</span></div>
+     <div class="line"><span>Travel and stay for weddings outside NYC</span></div>
+    </div>
+    <a class="btn arrow" href="#book" style="margin-top:40px">Book a free call</a>
+   </div>
+   <div class="svc-side"><div class="ph"><img src="img/p10.jpg" alt="Jack reading the ceremony while the couple laughs" loading="lazy"></div></div>
+  </div>
+
+  <div class="panel grid" id="p-elopement">
+   <div class="svc-main">
+    <div class="price"><h2>Elopement ceremony</h2><span class="amt mute">TBD</span></div>
+    <!-- JACK: add what's included and the price -->
+    <p class="note">Details and pricing coming soon. Ask on your free call.</p>
+    <a class="btn arrow" href="#book">Book a free call</a>
+   </div>
+   <div class="svc-side"><div class="ph"><img src="img/p21.jpg" alt="Intimate ceremony under the trees" loading="lazy"></div></div>
+  </div>
+
+  <div class="panel grid" id="p-renewal">
+   <div class="svc-main">
+    <div class="price"><h2>Vow renewal ceremony</h2><span class="amt mute">TBD</span></div>
+    <!-- JACK: add what's included and the price -->
+    <p class="note">Details and pricing coming soon. Ask on your free call.</p>
+    <a class="btn arrow" href="#book">Book a free call</a>
+   </div>
+   <div class="svc-side"><div class="ph"><img src="img/p23.jpg" alt="Couple and Jack in a rustic barn" loading="lazy"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- PROCESS -->
+<section class="view" id="v-process">
+ <div class="wrap grid pagehead"><span class="lbl">02 · Process</span><h1>The <em>process</em></h1><p>For a wedding ceremony. Start 3 or more months out.</p></div>
+ <div class="wrap grid section">
+  <div class="tl">
+   <div class="item"><span class="when lbl">3+ months out</span><h3>First meeting</h3><p>We meet and talk through your wishlist. Couple questionnaires go out.</p></div>
+   <div class="item"><span class="when lbl">2 months out</span><h3>Questionnaires back</h3><p>Your questionnaires come back, then a follow-up meeting.</p></div>
+   <div class="item"><span class="when lbl">1 month out</span><h3>Script draft</h3><p>The script draft is done. We meet for revisions.</p></div>
+   <div class="item"><span class="when lbl">2 weeks out</span><h3>Final revisions</h3><p>We meet for final revisions, plus an optional rehearsal.</p></div>
+   <div class="item"><span class="when lbl">Wedding day</span><h3>The ceremony</h3><p>2 hours on site for a 15 to 30 minute ceremony, then license signing and submission.</p></div>
+  </div>
+  <div class="grid figs" style="grid-column:1/-1">
+   <div><span class="lbl">Meetings</span><b>4 to 5</b></div>
+   <div><span class="lbl">Drafts</span><b>2 to 3</b></div>
+   <div><span class="lbl">Script, yours to keep</span><b>1</b></div>
+  </div>
+  <div style="grid-column:1/-1;margin-top:48px"><a class="btn arrow" href="#book">Book a free call</a></div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section class="view" id="v-about">
+ <div class="wrap grid pagehead"><span class="lbl">03 · About</span><h1>About <em>Jack</em></h1></div>
+ <div class="wrap section">
+  <div class="grid">
+   <div class="about-ph"><div class="ph"><img src="img/p20.jpg" alt="Portrait of Jack in a green bow tie"></div></div>
+   <div class="about-txt">
+    <!-- JACK: replace this box with a few lines in your own words -->
+    <p class="note" style="margin-top:0">A few lines from Jack, in his own words, go here.</p>
+    <ul class="list">
+     <li><span class="n">01</span><span>Ordained officiant<small>Ordination certificate available</small></span></li>
+     <li><span class="n">02</span><span>LGBTQ+ friendly</span></li>
+     <li><span class="n">03</span><span>Non-religious ceremonies<small>The script centers the couple and their love story</small></span></li>
+     <li><span class="n">04</span><span>Any size ceremony<small>Elopement to large ceremony</small></span></li>
+     <li><span class="n">05</span><span>Customized ceremonies<small>Stories personal to the couple that come out of our preparation. Choose the components that speak to you.</small></span></li>
+    </ul>
+   </div>
+  </div>
+  <div class="grid suits">
+   <div class="head"><span class="lbl">What Jack wears</span><span class="lbl">Tie, bow tie or bolo tie</span></div>
+   <figure><div class="ph"><img src="img/p07.jpg" alt="Jack in a black suit at the microphone" loading="lazy"></div><figcaption><span>Black suit</span><span class="mute">01</span></figcaption></figure>
+   <figure><div class="ph"><img src="img/p26.jpg" alt="Jack in a navy suit" loading="lazy"></div><figcaption><span>Navy suit</span><span class="mute">02</span></figcaption></figure>
+   <figure><div class="ph"><img src="img/p01.jpg" alt="Jack in a dark gray suit" loading="lazy"></div><figcaption><span>Dark gray suit</span><span class="mute">03</span></figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- GALLERY -->
+<section class="view" id="v-gallery">
+ <div class="wrap grid pagehead"><span class="lbl">04 · Photos</span><h1>Three <em>weddings</em></h1></div>
+ <div class="wrap section" id="gal"></div>
+ <dialog id="lb" aria-label="Photo viewer">
+  <div class="lb">
+   <img id="lbimg" alt="">
+   <button class="x" id="lbx" aria-label="Close">Close</button>
+   <button class="pv" id="lbp" aria-label="Previous photo">Prev</button>
+   <button class="nx" id="lbn" aria-label="Next photo">Next</button>
+   <div class="cnt lbl" id="lbc"></div>
+  </div>
+ </dialog>
+</section>
+
+<!-- GUIDES -->
+<section class="view" id="v-guides">
+ <div class="wrap grid pagehead"><span class="lbl">05 · Guides</span><h1>Free <em>guides</em></h1></div>
+ <div class="wrap">
+  <div class="grid guide rule" style="padding-top:20px">
+   <div class="guide-h"><span class="lbl">Guide 01</span><h2>NYC marriage license checklist</h2><p>What you need before the day.</p></div>
+   <div class="guide-b">
+    <ul class="list" style="border-top:1px solid var(--line)">
+     <li><span class="n">01</span><span>Get your license from the NYC City Clerk<small>$35 fee. Bring valid ID for both of you.</small></span></li>
+     <li><span class="n">02</span><span>Wait 24 hours<small>The ceremony can't happen until a full 24 hours after the license is issued, unless a judge grants a waiver.</small></span></li>
+     <li><span class="n">03</span><span>Use it within 60 days<small>The license expires 60 days after it's issued.</small></span></li>
+     <li><span class="n">04</span><span>Bring a witness<small>At least one, 18 or older, with ID. They sign the license with you and your officiant.</small></span></li>
+     <li><span class="n">05</span><span>Your officiant files it<small>The signed license goes back to the City Clerk within 5 business days.</small></span></li>
+    </ul>
+    <p class="src">Source: NYC City Clerk, cityclerk.nyc.gov. Check there before your date.</p>
+   </div>
+  </div>
+  <div class="grid guide rule" style="padding-top:20px">
+   <div class="guide-h"><span class="lbl">Guide 02</span><h2>Sample script</h2><p>The usual order of a ceremony. Every part is yours to keep, cut or change.</p></div>
+   <div class="guide-b">
+    <ul class="list" style="border-top:1px solid var(--line)">
+     <li><span class="n">01</span><span>Processional<small>Everyone walks in.</small></span></li>
+     <li><span class="n">02</span><span>Welcome<small>Jack opens the ceremony.</small></span></li>
+     <li><span class="n">03</span><span>Your story<small>How you met and who you are together, built from your questionnaires.</small></span></li>
+     <li><span class="n">04</span><span>Reading or ritual<small>Optional. Pick from Jack's recommendations or bring your own.</small></span></li>
+     <li><span class="n">05</span><span>Vows<small>Your own words, or vows you repeat after Jack.</small></span></li>
+     <li><span class="n">06</span><span>Rings</span></li>
+     <li><span class="n">07</span><span>Declaration and kiss</span></li>
+     <li><span class="n">08</span><span>Recessional</span></li>
+    </ul>
+    <p class="src">Jack's full sample script coming soon.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section class="view" id="v-faq">
+ <div class="wrap grid pagehead"><span class="lbl">06 · FAQ</span><h1>Good <em>questions</em></h1></div>
+ <div class="wrap grid section"><div class="faq" id="faqs"></div></div>
+</section>
+
+<!-- BOOK -->
+<section class="view" id="v-book">
+ <div class="wrap grid pagehead"><span class="lbl">07 · Book</span><h1>Book a <em>free call</em></h1><p>A free 15 minute consultation. Tell Jack about your day.</p></div>
+ <div class="wrap grid section">
+  <div class="book-l">
+   <a class="btn arrow" id="cal" href="#" hidden style="margin-bottom:28px">Pick a time</a>
+   <div class="ph"><img src="img/p19.jpg" alt="Woodland ceremony" loading="lazy"></div>
+  </div>
+  <div class="book-r">
+   <form id="form" novalidate>
+    <label>Your name<input name="name" autocomplete="name" required></label>
+    <label>Partner's name<input name="partner"></label>
+    <label class="full">Email<input type="email" name="email" autocomplete="email" required></label>
+    <label>Ceremony<select name="type"><option>Wedding</option><option>Elopement</option><option>Vow renewal</option><option>Not sure yet</option></select></label>
+    <label>Date<input type="date" name="date"></label>
+    <label>Venue or area<input name="venue"></label>
+    <label>Guest count<input name="guests" inputmode="numeric"></label>
+    <label class="full">Anything else<textarea name="msg"></textarea></label>
+    <div class="full" style="margin-top:28px"><button class="btn arrow" type="submit" style="width:100%">Send inquiry</button></div>
+    <div class="full status" id="status" hidden role="status"></div>
+   </form>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer class="small wrap rule" id="foot"><span>Pastor Jack · Wedding officiant, New York City</span><span><a href="#services">Services</a><a href="#faq">FAQ</a><a href="#book">Book</a></span></footer>
+
+<script>
+{
+/* ===== Fill these in before launch ===== */
+const CALENDLY_URL = "";   // e.g. https://calendly.com/yourname/15min
+const FORM_ENDPOINT = "";  // e.g. https://formspree.io/f/xxxx
+
+const WIDE = new Set([3,8,11,23]);
+const GALLERY = [
+ {name:"Garden wedding", photos:[2,5,4,3,6,9,10,11,12,13,14,15,0,7,8]},
+ {name:"Woodland wedding", photos:[16,17,18,19,21,22]},
+ {name:"Barn wedding", photos:[23,24,25]}
+];
+const FAQ = [
+ ["Do we need a witness?","Yes. New York requires at least one witness, 18 or older, with ID. They sign the license along with the two of you and Jack."],
+ ["Are your ceremonies religious?","No. The script centers the two of you and your love story. Readings and rituals are your choice."],
+ ["Do you marry LGBTQ+ couples?","Yes."],
+ ["How far ahead should we book?","For a wedding, 3 or more months out. That leaves room for 4 to 5 meetings and 2 to 3 drafts."],
+ ["Do you bring a microphone?","No. You'll need a dynamic mic or lapel mic, plus a speaker. Lapel mics are recommended for indoor ceremonies only."],
+ ["Is the rehearsal included?","Yes, 1 hour, when it's held right before the ceremony. A rehearsal before the day is an added fee, available on request."],
+ ["Do you travel outside NYC?","Yes. Travel and stay are not included in the price."],
+ ["Do we keep the script?","Yes."],
+ ["What do you wear?","A black, navy or dark gray suit, with a tie, bow tie or bolo tie. You choose."]
+];
+
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+
+const VIEWS=["home","services","process","about","gallery","guides","faq","book"];
+const NAMES={services:"Services",process:"The process",about:"About Jack",gallery:"Photos",guides:"Free guides",faq:"FAQ",book:"Book a call"};
+function route(){
+ const h=location.hash.slice(1); const v=VIEWS.includes(h)?h:"home";
+ $$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+ $$(".tabs a").forEach(a=>{ if(a.getAttribute("href")==="#"+v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+ $("#tabs").classList.remove("open"); $("#menu").setAttribute("aria-expanded","false"); $("#menu").textContent="Menu";
+ $("#foot").hidden = v==="home";
+ window.scrollTo(0,0);
+ document.title = v==="home"?"Pastor Jack · NYC wedding officiant":NAMES[v]+" · Pastor Jack";
+}
+addEventListener("hashchange",route);
+$("#menu").addEventListener("click",()=>{const o=$("#tabs").classList.toggle("open");$("#menu").setAttribute("aria-expanded",o);$("#menu").textContent=o?"Close":"Menu"});
+
+function showPanel(p){
+ $$(".subtabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.p===p));
+ $$(".panel").forEach(x=>x.classList.toggle("on",x.id==="p-"+p));
+}
+$$(".subtabs button").forEach(b=>b.addEventListener("click",()=>showPanel(b.dataset.p)));
+$$("[data-svc]").forEach(a=>a.addEventListener("click",()=>showPanel(a.dataset.svc)));
+
+const flat=[];
+$("#gal").innerHTML=GALLERY.map((g,r)=>`<div class="roll"><div class="roll-h"><h2>${esc(g.name)}</h2><span class="lbl">${pad(r+1)} · ${g.photos.length} photos</span></div><div class="sheet">${g.photos.map((n,k)=>{flat.push(n);return `<button class="${WIDE.has(n)?"wide":""}" data-i="${flat.length-1}" aria-label="Open photo ${k+1} from the ${esc(g.name.toLowerCase())}"><img src="img/p${pad(n)}.jpg" alt="${esc(g.name)}, photo ${k+1}" loading="lazy"></button>`}).join("")}</div></div>`).join("");
+const lb=$("#lb"); let cur=0;
+const show=i=>{cur=(i+flat.length)%flat.length;$("#lbimg").src=`img/p${pad(flat[cur])}.jpg`;$("#lbc").textContent=`${pad(cur+1)} / ${pad(flat.length)}`;};
+$("#gal").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(!b)return;show(+b.dataset.i);lb.showModal()});
+$("#lbx").addEventListener("click",()=>lb.close());
+$("#lbp").addEventListener("click",()=>show(cur-1));
+$("#lbn").addEventListener("click",()=>show(cur+1));
+lb.addEventListener("click",e=>{if(e.target.classList.contains("lb"))lb.close()});
+addEventListener("keydown",e=>{if(!lb.open)return;if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});
+
+$("#faqs").innerHTML=FAQ.map(([q,a])=>`<details><summary>${esc(q)}</summary><div class="ans">${esc(a)}</div></details>`).join("");
+
+if(CALENDLY_URL){const c=$("#cal");c.href=CALENDLY_URL;c.target="_blank";c.rel="noopener";c.hidden=false;}
+$("#form").addEventListener("submit",async e=>{
+ e.preventDefault(); const f=e.target, st=$("#status"); st.hidden=false;
+ if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)){st.textContent="Please add your name and a valid email.";return;}
+ if(!FORM_ENDPOINT){st.textContent="Preview only. This form isn't connected yet, so nothing was sent.";return;}
+ st.textContent="Sending...";
+ try{const r=await fetch(FORM_ENDPOINT,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)});
+  st.textContent=r.ok?"Sent. Jack will be in touch.":"Something went wrong. Please try again.";if(r.ok)f.reset();}
+ catch{st.textContent="Something went wrong. Please try again.";}
+});
+
+route();
+}
+</script>
+</body>
+</html>
